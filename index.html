@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="th">
+<!-- AGPL-3.0, source: https://github.com/Pukkaphol01/pdf-desk -->
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
@@ -25,15 +26,10 @@
 
 <main id="start">
   <section class="hero">
-    <h1><span>แก้ PDF ได้เลย</span><span class="pill">ไม่ต้องอัปโหลด</span></h1>
-    <div class="panel chat">
-      <div class="msg"><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#8cc7e8" d="M0 0h56v56H0z"/><circle cx="28" cy="8" r="6.5" fill="#5c3425"/><path d="M15 27V21a13 13 0 0 1 26 0v6z" fill="#5c3425"/><path d="M8 56c1-11 9-15 20-15s19 4 20 15z" fill="#fff6df"/><path d="M24 36h8v6a4 4 0 0 1-8 0z" fill="#f0bd99"/><rect x="17" y="17" width="22" height="22" rx="11" fill="#f7ceae"/><path d="M17 23c1-9 21-9 22 0-6-4-16-4-22 0z" fill="#5c3425"/><g fill="#2a211e"><circle cx="24" cy="27" r="1.6"/><circle cx="32" cy="27" r="1.6"/></g><path d="M23 31h10a5 5 0 0 1-10 0z" fill="#b3261e"/></svg><div class="bub"><small><span>เมย์ - HR</span><span>5.29 PM</span></small><p>นัทคะ ขอแก้ PDF ด่วนค่ะ</p></div></div>
-      <div class="msg"><svg viewBox="0 0 56 56" aria-hidden="true"><path fill="#9bc48b" d="M0 0h56v56H0z"/><path d="M8 56c1-11 9-15 20-15s19 4 20 15z" fill="#2f6db5"/><path d="M24 36h8v6a4 4 0 0 1-8 0z" fill="#d79c74"/><rect x="17" y="15" width="22" height="24" rx="11" fill="#e2aa82"/><path d="M15 25V19a13 13 0 0 1 26 0v6l-4-4-3 4-3-4-3 4-3-4-3 4-3-4z" fill="#2a211e"/><path d="M15 25a13 14 0 0 1 26 0" fill="none" stroke="#3c3c3c" stroke-width="2.6"/><g fill="#3c3c3c"><rect x="12.5" y="23" width="5" height="9" rx="2.4"/><rect x="38.500" y="23" width="5" height="9" rx="2.4"/></g><g stroke="#2a211e" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M22 28h4M30 28h4M25 33c2 2 5 2 7-1"/></g></svg><div class="bub"><small><span>นัท - IT</span><span>5.30 PM</span></small><p>ลากมาวางเลยครับ ไม่อัปโหลด ไม่เก็บ log</p></div></div>
-      <div class="msg"><button class="drop" id="drop"><strong>เลือก PDF เพื่อแก้ไข</strong><span>หรือลากไฟล์มาวางตรงนี้</span></button></div>
-    </div>
+    <h1><span>แก้ PDF ได้เลย</span><span class="pill">ไม่อัปโหลด<br>ไม่เก็บ log</span></h1>
+    <button class="drop" id="drop"><strong>เลือก PDF เพื่อแก้ไข</strong><span>หรือลากไฟล์มาวางตรงนี้</span></button>
   </section>
   <section class="tools panel" id="tools" aria-label="เครื่องมืออื่น"></section>
-  <footer>ปิดแท็บแล้วไฟล์หายทันที เว็บนี้ไม่ใช้คุกกี้และไม่มีตัวนับผู้เข้าชม ส่วน GitHub ซึ่งเป็นผู้ให้บริการพื้นที่เว็บ เห็น IP ของผู้เปิดหน้าเว็บตามปกติ แต่ไม่เห็นไฟล์ของคุณ <a href="https://github.com/Pukkaphol01/pdf-desk" rel="noreferrer">ซอร์สโค้ด</a></footer>
 </main>
 
 <main id="editor" hidden>
