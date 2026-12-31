@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>PDF Desk: แก้ไขและแปลง PDF ในเครื่องคุณ</title>
+<meta name="description" content="แก้ไข รวม แยก แปลง PDF ในเบราว์เซอร์ ไฟล์ไม่ออกจากเครื่อง">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="home" title="กลับหน้าแรก"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5z"/><path class="fold" d="M15 2v5h5"/></svg>PDF Desk</button>
+  <div class="doc-only name"><input id="fname" aria-label="ชื่อไฟล์" spellcheck="false"><span>.pdf</span></div>
+  <div class="doc-only acts">
+    <button class="icon" id="undo" title="ย้อนกลับ (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="icon" id="redo" title="ทำซ้ำ (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button class="primary" id="save">ดาวน์โหลด</button>
+  </div>
+  <p class="engine" id="engine" role="status">กำลังเตรียมเครื่องมือ</p>
+</header>
+
+<main id="start">
+  <section class="hero">
+    <h1>แก้ PDF ได้เลย<br>ไฟล์ไม่ออกจากเครื่อง</h1>
+    <p>ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลด ไม่เก็บ log ไม่ต้องสมัครสมาชิก</p>
+    <button class="drop" id="drop"><strong>เลือก PDF เพื่อแก้ไข</strong><span>หรือลากไฟล์มาวางตรงนี้</span></button>
+  </section>
+  <section class="tools" id="tools" aria-label="เครื่องมืออื่น"></section>
+  <footer>ปิดแท็บแล้วไฟล์หายทันที เว็บนี้ไม่ใช้คุกกี้และไม่มีตัวนับผู้เข้าชม ส่วน GitHub ซึ่งเป็นผู้ให้บริการพื้นที่เว็บ เห็น IP ของผู้เปิดหน้าเว็บตามปกติ แต่ไม่เห็นไฟล์ของคุณ <a href="https://github.com/Pukkaphol01/pdf-desk" rel="noreferrer">ซอร์สโค้ด</a></footer>
+</main>
+
+<main id="editor" hidden>
+  <div class="bar" id="bar" role="toolbar" aria-label="เครื่องมือแก้ไข"></div>
+  <div class="opts" id="opts"></div>
+  <aside class="thumbs" id="thumbs" aria-label="หน้าทั้งหมด"></aside>
+  <div class="stage" id="stage"><div id="pages"></div></div>
+  <div class="zoom"><button class="icon" id="zout" title="ย่อ">−</button><button id="zfit" title="พอดีความกว้าง">100%</button><button class="icon" id="zin" title="ขยาย">+</button></div>
+</main>
+
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="busy" hidden><i></i><span></span></div>
+<input type="file" id="pick" hidden>
+<script src="app.js"></script>
+</body>
+</html>
