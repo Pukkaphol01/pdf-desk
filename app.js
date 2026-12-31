@@ -90,12 +90,12 @@ const pen = { color: '#d02020', width: 2, opacity: 1, hl: '#ffe14d', kind: 'rect
 let lastSign = null;
 
 const TOOLS = [
-  ['select', 'เลือก/แก้', '<path d="m5 3 14 8-6 2-2 6z"/>', 'คลิกข้อความ รูป หรือช่องฟอร์มบนหน้าเพื่อแก้ ย้าย หรือลบ'],
-  ['text', 'เพิ่มข้อความ', '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', 'คลิกตำแหน่งที่จะพิมพ์'],
+  ['select', 'เลือก/แก้', '<path d="m5 3 14 8-6 2-2 6z"/>', 'แตะข้อความ รูป หรือช่องฟอร์มเพื่อแก้ ย้าย หรือลบ'],
+  ['text', 'พิมพ์ข้อความ', '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>', 'แตะตรงที่จะพิมพ์บนหน้า'],
+  ['draw', 'เขียน/วาด', '<path d="m4 20 1-5L16 4l4 4L9 19z"/>', 'ลากนิ้วหรือเมาส์เพื่อเขียน'],
   ['image', 'ใส่รูป', '<path d="M3 5h18v14H3z"/><path d="m3 16 5-5 4 4 3-3 6 6"/>'],
   ['sign', 'เซ็นชื่อ', '<path d="M3 17c4-1 6-12 9-12 2 0-3 11 0 11 2 0 2-4 4-4s1 3 5 3M3 21h18"/>'],
   ['highlight', 'ไฮไลต์', '<path d="m9 14 8-10 4 3-8 10H9zM4 20h9"/>', 'ลากทับข้อความ'],
-  ['draw', 'วาด', '<path d="m4 20 1-5L16 4l4 4L9 19z"/>', 'ลากเพื่อวาด'],
   ['shape', 'รูปทรง', '<path d="M3 4h11v9H3z"/><circle cx="15" cy="15" r="6"/>', 'ลากเพื่อวาง'],
   ['erase', 'ยางลบ', '<path d="m8 20-5-5L14 4l7 7-9 9zM8 20h13"/>', 'ลากคลุมส่วนที่จะลบ ข้อความและภาพข้างใต้ถูกลบจริง'],
   ['redact', 'ปิดทับถาวร', '<path d="M3 8h18v8H3z" fill="currentColor"/>', 'ลากคลุมข้อมูลลับ ข้อมูลใต้แถบดำถูกลบออกจากไฟล์จริง'],
@@ -286,6 +286,8 @@ function dragBy(handle, node, moved) {
 function mini(v, node, extra = []) {
   const m = el('div', { className: 'mini' }, el('button', { className: 'primary', textContent: 'เสร็จ', onclick: () => commit() }), ...extra, el('button', { textContent: 'ยกเลิก', onclick: cancel }));
   node.append(m); node.classList.toggle('low', node.offsetTop < 46);
+  const over = node.offsetLeft + m.offsetWidth + 4 - v.layer.clientWidth;
+  if (over > 0) m.style.left = -Math.min(over, node.offsetLeft) + 'px';
 }
 const measure = document.createElement('canvas').getContext('2d');
 const FAM = { sarabun: 'pd-sarabun', plex: 'pd-plex', helv: 'Helvetica,Arial,pd-sarabun', times: '"Times New Roman",Times,pd-sarabun', cour: '"Courier New",Courier,pd-sarabun' };

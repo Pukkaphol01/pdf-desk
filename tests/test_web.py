@@ -37,7 +37,7 @@ with sync_playwright() as p:
     g.click("#t-highlight"); drag((50, 350), (200, 362))
     g.click("#t-draw"); drag((420, 130), (520, 180))
     g.click("#t-shape"); drag((330, 340), (400, 390))
-    g.click("#t-sign"); g.get_by_role("button", name="พิมพ์", exact=True).click(); g.locator(".typed").fill("สมชาย ตัวอย่าง"); g.screenshot(path=SHOTS + "/sign.png"); g.get_by_role("button", name="วางบนหน้า").click(); g.locator(".pend.img").wait_for(); g.wait_for_timeout(200); g.get_by_role("button", name="เสร็จ").click(); idle()
+    g.click("#t-sign"); g.locator("dialog .seg button", has_text="พิมพ์").click(); g.locator(".typed").fill("สมชาย ตัวอย่าง"); g.screenshot(path=SHOTS + "/sign.png"); g.get_by_role("button", name="วางบนหน้า").click(); g.locator(".pend.img").wait_for(); g.wait_for_timeout(200); g.get_by_role("button", name="เสร็จ").click(); idle()
     g.click("#undo"); idle(); g.click("#redo"); idle()
     g.locator('.th button[title="ลบ"]').nth(1).click(); idle(); g.screenshot(path=SHOTS + "/after.png")
     g.click("#save"); f = dl(lambda: g.locator("dialog .primary").click()); d = pymupdf.open(f); s = text(f)
